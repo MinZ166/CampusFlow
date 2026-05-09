@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGuard - AI Student Monitoring</title>
+    <meta name="description" content="AI-powered dashboard for parents to monitor student progress in real-time.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-graduation-cap brand-icon"></i>
+                <h2>EduGuard</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-chat">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>AI Assistant</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-alerts">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts</span>
+                    <span class="badge">2</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="student-profile-mini">
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=6366f1&color=fff" alt="Student Avatar">
+                </div>
+                <div class="info">
+                    <span class="name">Alex Johnson</span>
+                    <span class="grade">Grade 10 - Sec A</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="greeting">
+                    <h1>Welcome back, Parent!</h1>
+                    <p>Here is the latest update on Alex's academic progress.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="btn-notify-parent" style="margin-right: 15px; padding: 8px 16px; border-radius: 8px; font-weight: 500; font-size: 0.9rem;">
+                        <i class="fa-solid fa-envelope"></i> Send Report
+                    </button>
+                    <button class="btn-icon"><i class="fa-solid fa-search"></i></button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Parent&background=10b981&color=fff" alt="Parent Avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section active">
+                <!-- Overview Cards -->
+                <div class="overview-grid">
+                    <div class="card stat-card glass">
+                        <div class="stat-icon attendance">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Attendance</h3>
+                            <div class="value" id="stat-attendance">--%</div>
+                            <p class="trend positive"><i class="fa-solid fa-arrow-up"></i> 2% this month</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card stat-card glass">
+                        <div class="stat-icon grades">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Overall Grade</h3>
+                            <div class="value" id="stat-grade">--</div>
+                            <p class="trend positive"><i class="fa-solid fa-arrow-up"></i> Top 10%</p>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card glass">
+                        <div class="stat-icon homework">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Pending Homework</h3>
+                            <div class="value" id="stat-homework">--</div>
+                            <p class="trend negative"><i class="fa-solid fa-clock"></i> Due tomorrow</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-bottom-grid">
+                    <!-- Recent Alerts/Updates -->
+                    <div class="card alerts-card glass">
+                        <div class="card-header">
+                            <h3>Recent Updates</h3>
+                            <button class="btn-text">View All</button>
+                        </div>
+                        <ul class="alerts-list" id="alerts-container">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Mini AI Chat Widget -->
+                    <div class="card mini-chat-card glass">
+                         <div class="card-header">
+                            <h3>Quick Ask AI</h3>
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <div class="mini-chat-body">
+                            <p class="ai-prompt">"Did Alex submit the Math project?"</p>
+                            <p class="ai-prompt">"How was his behavior today?"</p>
+                            <button class="btn-primary w-100" id="btn-open-chat">
+                                <i class="fa-solid fa-comment-dots"></i> Open AI Assistant
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Chat View -->
+            <section id="chat-view" class="view-section">
+                <div class="chat-container glass">
+                    <div class="chat-header">
+                        <div class="ai-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="ai-info">
+                            <h3>EduGuard AI Assistant</h3>
+                            <span class="status online">Online - Monitoring Alex</span>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Welcome Message -->
+                        <div class="message ai">
+                            <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="msg-bubble">
+                                Hello! I am EduGuard AI. I am constantly monitoring Alex's records. You can ask me anything about his attendance, grades, or homework.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Ask about Alex's progress..." autocomplete="off">
+                        <button id="chat-send" class="btn-icon primary">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
